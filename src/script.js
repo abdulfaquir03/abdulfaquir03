@@ -1,0 +1,31 @@
+
+const WA = '258873520333';
+const SERV = [['ri-building-line', 'Sistemas para empresas', 'Plataformas web à medida: clientes, vendas, stock, pedidos e relatórios.'], ['ri-robot-2-line', 'Automação de tarefas', 'Menos trabalho manual: processos repetitivos passam a funcionar sozinhos.'], ['ri-shield-user-line', 'Níveis de acesso', 'Cada utilizador vê só o que deve: administrador, gestor e funcionário.'], ['ri-global-line', 'Domínio e hospedagem', 'Domínio .co.mz ou .com e hospedagem por 1 ano, tudo tratado por mim.'], ['ri-smartphone-line', 'Responsivo e PWA', 'Funciona em telemóvel, tablet e computador, e pode ser instalado como app.'], ['ri-tools-line', 'Manutenção e suporte', 'Ajustes, novas funções e apoio depois da entrega.']];
+const SKILLS = [['ri-layout-5-line', 'Frontend', ['HTML', 'CSS', 'JavaScript']], ['ri-server-line', 'Backend', ['Node.js', 'Express', 'API REST',]], ['ri-database-2-line', 'Base de dados', ['PostgreSQL', 'Sequelize', 'Vercel']]];
+
+const PROJ = [
+    { n: '01', t: 'Celeca Imobiliária', img: 'images/celeca.jpg', tags: ['Imobiliária', 'Plataforma'], r: 'Plataforma para gestão e divulgação de imóveis.', d: 'Plataforma para gestão, venda e publicação de imoveis em todo país: Com essa plataforma houve uma redução de processos manuais.', f: ['Catálogo de imóveis', 'Painel administrativo', 'Níveis de acesso', 'Contacto direto com clientes'], url: 'https://celeca.vercel.app' },
+    { n: '02', t: 'Lojium', img: 'images/lojium.jpg', tags: ['Marketplace', 'E-commerce'], r: 'Marketplace moderno de Moçambique com campanhas de produtos, serviços e banners.', d: 'Plataforma com painel para anunciantes e administrador, carteira com recargas, aprovação de campanhas, pedidos por comerciante e funcionamento offline como app instalável.', f: ['Carteira e recargas', 'Painel admin completo', 'PWA 100% offline', 'Rastreio por códigos de promotor'], url: 'https://lojium.shop' },
+    { n: '03', t: 'CM Cetroprohc', img: 'images/cetroprohc.jpg', tags: ['Empresa', 'Plataforma'], r: 'Sistema web para gestão e presença online da empresa.', d: 'Descreva aqui o projeto: objetivos do cliente, funcionalidades entregues e tecnologias usadas.', f: ['Gestão de utilizadores', 'Relatórios', 'Design responsivo', 'Hospedagem incluída'], url: 'https://cmcetroprohc.vercel.app' }
+];
+
+const STEPS = [['ri-chat-3-line', 'Conversa', 'Percebo o seu negócio e as tarefas que quer automatizar.'], ['ri-draft-line', 'Planeamento', 'Defino funções, níveis de acesso e o valor final.'], ['ri-code-box-line', 'Desenvolvimento', 'Construo o sistema com design moderno e responsivo.'], ['ri-rocket-line', 'Entrega', 'Publico com domínio e hospedagem e dou apoio inicial.']];
+const TEST = [['Nome do cliente', 'Empresa', 'Substitua por um depoimento real do seu cliente.'], ['Nome do cliente', 'Empresa', 'Substitua por um depoimento real do seu cliente.'], ['Nome do cliente', 'Empresa', 'Substitua por um depoimento real do seu cliente.']];
+const FAQ = [['O que inclui o plano de 9.000 MT?', 'Domínio .co.mz ou .com por 1 ano, hospedagem por 1 ano e um sistema com 3 níveis de acesso.'], ['Posso ter mais níveis de acesso?', 'Sim. Se precisar de mais níveis ou funções, o valor é ajustado ao projeto.'], ['Posso escolher entre .co.mz e .com?', 'Sim, o domínio pode ser .co.mz ou .com, por 1 ano.'], ['Como começo?', 'Fale comigo pelo WhatsApp 873520333 ou por abdulfaquir03@gmail.com e conte-me o que precisa.']];
+
+
+const $ = s => document.querySelector(s), H = (id, a) => $(id).innerHTML = a.join('');
+H('#serv', SERV.map(([i, t, p]) => `<div class="sv rv"><i class="${i}"></i><h3>${t}</h3><p>${p}</p></div>`));
+H('#sk', SKILLS.map(([i, t, a]) => `<div class="sk rv"><h3><i class="${i}" style="color:var(--g)"></i>${t}</h3><div class="tags">${a.map(x => `<span>${x}</span>`).join('')}</div></div>`));
+H('#st', STEPS.map(([i, t, p], k) => `<div class="st rv"><b>0${k + 1}</b><i class="${i}"></i><h3>${t}</h3><p>${p}</p></div>`));
+H('#ts', TEST.map(([n, e, p]) => `<div class="ts sv rv"><i class="ri-double-quotes-l"></i><p>${p}</p><div class="who"><i class="ri-user-line"></i><div><b>${n}</b><br><small>${e}</small></div></div></div>`));
+H('#fq', FAQ.map(([q, a]) => `<details class="rv"><summary>${q}</summary><p>${a}</p></details>`));
+H('#pj', PROJ.map((p, k) => `<article class="pc rv"><div class="pi"><i class="ri-image-line"></i><img src="${p.img}" alt="${p.t}" loading="lazy" onerror="this.remove()"></div><div class="pb"><span class="n">${p.n}</span><h3>${p.t}</h3><div class="tags" style="margin:0">${p.tags.map(x => `<span>${x}</span>`).join('')}</div><p>${p.r}</p>
+<div class="more" id="m${k}"><div><p>${p.d}</p><ul>${p.f.map(x => `<li>${x}</li>`).join('')}</ul><a class="vis" href="${p.url}" target="_blank" rel="noopener">Visitar projeto <i class="ri-external-link-line"></i></a></div></div>
+<button class="tg" data-k="${k}" aria-expanded="false"><span>Ver mais</span><i class="ri-arrow-down-s-line"></i></button></div></article>`));
+document.addEventListener('click', e => { const b = e.target.closest('.tg'); if (!b) return; const m = $('#m' + b.dataset.k), o = m.classList.toggle('o'); b.classList.toggle('o', o); b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'Ver menos' : 'Ver mais' });
+const nav = $('#nav'), menu = $('#menu'); $('#bt').onclick = () => menu.classList.toggle('o'); menu.onclick = e => { if (e.target.tagName === 'A') menu.classList.remove('o') };
+addEventListener('scroll', () => nav.classList.toggle('s', scrollY > 30));
+const io = new IntersectionObserver(a => a.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { threshold: .12 }); document.querySelectorAll('.rv').forEach(e => io.observe(e));
+$('#cf').onsubmit = e => { e.preventDefault(); const m = `Olá! Sou ${$('#fn').value}${$('#fe').value ? ' da ' + $('#fe').value : ''}.\n${$('#fm').value}`; open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, '_blank') };
+$('#pw').href = `https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho interesse no Plano Inicial de 9.000 MT.')}`; $('#yr').textContent = new Date().getFullYear();
